@@ -8,6 +8,7 @@ Each release is one LLVM version, tagged `v<version>`, and holds one archive per
 |---|---|---|
 | Linux, x86-64 | `LLVM-<version>-linux-x64.tar.xz` | [`linux/build.sh`](linux/build.sh) |
 | macOS, Apple silicon | `LLVM-<version>-macos-arm64.tar.xz` | [`macos/build.sh`](macos/build.sh) |
+| Windows, x86-64 | `LLVM-<version>-windows-x64.7z` | [`windows/build.ps1`](windows/build.ps1) |
 
 ## Using a package
 
@@ -46,3 +47,19 @@ into `macos/LLVM-<version>`:
 curl -fL https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz | tar -xJ -C macos
 macos/build.sh 23.1.7
 ```
+
+## Windows
+
+The package holds LLVM's static libraries, headers and `llvm-config`, which LLVM's own installer
+leaves out, along with `LLVM-C.dll` and MLIR. Unpack it with [7-Zip](https://www.7-zip.org), put its
+`bin` on `PATH`, and name the folder in `LLVM_SYS_231_PREFIX`. Linking against it needs Visual Studio
+or its Build Tools with the "Desktop development with C++" workload.
+
+Building needs the same workload, CMake, Ninja, Git and 7-Zip. Run the recipe in PowerShell from an
+"x64 Native Tools" developer prompt:
+
+```powershell
+windows\build.ps1 23.1.7
+```
+
+The archive lands in `dist`.
