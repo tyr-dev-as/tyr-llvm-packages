@@ -7,6 +7,7 @@ Each release is one LLVM version, tagged `v<version>`, and holds one archive per
 | System | Archive | Recipe |
 |---|---|---|
 | Linux, x86-64 | `LLVM-<version>-linux-x64.tar.xz` | [`linux/build.sh`](linux/build.sh) |
+| macOS, Apple silicon | `LLVM-<version>-macos-arm64.tar.xz` | [`macos/build.sh`](macos/build.sh) |
 
 ## Using a package
 
@@ -33,3 +34,15 @@ docker run --rm -v "$PWD:/work" -w /work ubuntu:22.04 linux/build.sh 23.1.7
 ```
 
 The archive lands in `dist/`. The build takes about two hours on four cores and 20 GB of disk.
+
+## macOS
+
+The package is built for arm64 and macOS 14.0 or newer, with the same optional libraries off, and
+holds MLIR as well. Its libraries are found relative to its programs, so it can be unpacked anywhere.
+Building needs Xcode, CMake and Ninja. The recipe reads LLVM's source from beside it and installs
+into `macos/LLVM-<version>`:
+
+```bash
+curl -fL https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz | tar -xJ -C macos
+macos/build.sh 23.1.7
+```
